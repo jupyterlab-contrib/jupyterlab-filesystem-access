@@ -5,7 +5,9 @@ import {
 
 import {
   createToolbarFactory,
+  Dialog,
   setToolbar,
+  showDialog,
   IToolbarWidgetRegistry,
   ToolbarButton
 } from '@jupyterlab/apputils';
@@ -18,7 +20,11 @@ import {
 
 import { ISettingRegistry } from '@jupyterlab/settingregistry';
 
-import { ITranslator, nullTranslator } from '@jupyterlab/translation';
+import {
+  ITranslator,
+  nullTranslator,
+  TranslationBundle
+} from '@jupyterlab/translation';
 
 import {
   listIcon,
@@ -30,10 +36,53 @@ import {
 
 import { DRIVE_NAME, FileSystemDrive } from './drive';
 
+import { loadRoot, OPFS, saveRoot } from './storage';
+
 /**
  * The class name added to the filebrowser filterbox node.
  */
 const FILTERBOX_CLASS = 'jp-FileBrowser-filterBox';
+
+/**
+ * Get the root handle that the user selected on an earlier page.
+ */
+async function getStoredRootHandle(
+  app: JupyterFrontEnd,
+  trans: TranslationBundle
+): Promise<FileSystemDirectoryHandle | null> {
+  const root = await loadRoot();
+  if (!root) {
+    return null;
+  }
+  if (root === OPFS) {
+    return navigator.storage.getDirectory();
+  }
+
+  let permission = await root.queryPermission();
+  if (permission === 'prompt') {
+    await app.started;
+    // The browser asks for the permission only after a user gesture.
+    const result = await showDialog({
+      title: trans.__('Local File System'),
+      body: trans.__(
+        'Give access to the folder "%1" again to open its files.',
+        root.name
+      ),
+      buttons: [
+        Dialog.cancelButton(),
+        Dialog.okButton({ label: trans.__('Give access') })
+      ]
+    });
+    if (result.button.accept) {
+      permission = await root.requestPermission();
+    }
+  }
+  if (permission !== 'granted') {
+    await saveRoot(null);
+    return null;
+  }
+  return root;
+}
 
 /**
  * Initialization data for the jupyterlab-filesystem-access extension.
@@ -64,6 +113,12 @@ const plugin: JupyterFrontEndPlugin<void> = {
 
     const trans = translator.load('jupyterlab-filesystem-access');
     const drive = new FileSystemDrive();
+    drive.restoreRootHandle(
+      getStoredRootHandle(app, trans).catch(reason => {
+        console.warn('Could not restore the local folder.', reason);
+        return null;
+      })
+    );
 
     serviceManager.contents.addDrive(drive);
 
@@ -109,6 +164,8 @@ const plugin: JupyterFrontEndPlugin<void> = {
 
                 // Go to root directory
                 widget.model.cd('/');
+
+                await saveRoot(directoryHandle);
               }
             },
             tooltip: trans.__('Open a new folder')
@@ -128,6 +185,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
               if (directoryHandle) {
                 drive.rootHandle = directoryHandle;
                 widget.model.cd('/');
+                await saveRoot(OPFS);
               }
             },
             tooltip: trans.__('Open the Origin Private File System')
