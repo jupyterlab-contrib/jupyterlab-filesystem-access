@@ -68,15 +68,33 @@ export class FileSystemDrive implements Contents.IDrive {
     this._rootHandle = handle;
   }
 
+  /**
+   * Set the root handle from a promise.
+   * The drive waits for it, because the application can open a document first.
+   */
+  restoreRootHandle(restored: Promise<FileSystemDirectoryHandle | null>): void {
+    this._restored = restored.then(handle => {
+      this._rootHandle = handle;
+    });
+  }
+
   async get(
     path: string,
     options?: Contents.IFetchOptions
   ): Promise<Contents.IModel> {
     path = this.cleanPath(path);
 
+    await this._restored;
+
     const root = this._rootHandle;
 
     if (!root) {
+      if (path) {
+        throw new Error(
+          `Could not open "${path}": no folder is open in the Local File System panel.`
+        );
+      }
+
       return {
         name: '',
         path: '',
@@ -84,7 +102,7 @@ export class FileSystemDrive implements Contents.IDrive {
         last_modified: new Date().toISOString(),
         format: null,
         mimetype: '',
-        content: null,
+        content: [],
         writable: true,
         type: 'directory'
       };
@@ -326,6 +344,8 @@ export class FileSystemDrive implements Contents.IDrive {
   private async getParentHandle(
     path: string
   ): Promise<FileSystemDirectoryHandle> {
+    await this._restored;
+
     const root = this._rootHandle;
 
     if (!root) {
@@ -466,4 +486,5 @@ export class FileSystemDrive implements Contents.IDrive {
     this
   );
   private _rootHandle: FileSystemDirectoryHandle | null = null;
+  private _restored: Promise<void> = Promise.resolve();
 }
