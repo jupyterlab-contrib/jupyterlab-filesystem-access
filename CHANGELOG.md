@@ -2,6 +2,31 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.8.0
+
+([Full Changelog](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access/compare/v0.7.0...2ae34016e5414694e36c96e68ff70e686042ba12))
+
+### Enhancements made
+
+- Keep the selected folder between pages [#69](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access/pull/69) ([@jtpio](https://github.com/jtpio), [@martinRenou](https://github.com/martinRenou))
+
+### Maintenance and upkeep improvements
+
+- Update the release workflows [#72](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access/pull/72) ([@jtpio](https://github.com/jtpio))
+- Switch to jupyter-builder, drop Python 3.10, test on Python 3.15 [#71](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access/pull/71) ([@jtpio](https://github.com/jtpio))
+- Fix the CI [#70](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access/pull/70) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access/graphs/contributors?from=2025-10-10&to=2026-12-03&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab-contrib%2Fjupyterlab-filesystem-access+involves%3Ajtpio+updated%3A2025-10-10..2026-12-03&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab-contrib%2Fjupyterlab-filesystem-access+involves%3AmartinRenou+updated%3A2025-10-10..2026-12-03&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.7.0
 
 ([Full Changelog](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access/compare/v0.6.0...42509414fc2ec047f5e58847523e4d4f766478bd))
@@ -23,8 +48,6 @@
 ([GitHub contributors page for this release](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access/graphs/contributors?from=2023-10-26&to=2025-10-10&type=c))
 
 [@github-actions](https://github.com/search?q=repo%3Ajupyterlab-contrib%2Fjupyterlab-filesystem-access+involves%3Agithub-actions+updated%3A2023-10-26..2025-10-10&type=Issues) | [@JCapul](https://github.com/search?q=repo%3Ajupyterlab-contrib%2Fjupyterlab-filesystem-access+involves%3AJCapul+updated%3A2023-10-26..2025-10-10&type=Issues) | [@koron](https://github.com/search?q=repo%3Ajupyterlab-contrib%2Fjupyterlab-filesystem-access+involves%3Akoron+updated%3A2023-10-26..2025-10-10&type=Issues) | [@martinRenou](https://github.com/search?q=repo%3Ajupyterlab-contrib%2Fjupyterlab-filesystem-access+involves%3AmartinRenou+updated%3A2023-10-26..2025-10-10&type=Issues)
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.6.0
 
