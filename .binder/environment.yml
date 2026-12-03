@@ -2,7 +2,7 @@ name: jupyterlab-filesystem-access
 channels:
   - conda-forge
 dependencies:
-  - python=3.10
-  - jupyterlab >=3,<4.0.0a0
-  - nodejs >=18,<19
+  - python >=3.15,<3.16
+  - jupyterlab >=4.0.0,<5
+  - nodejs >=22,<23
   - pip
